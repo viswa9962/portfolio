@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viswa P | Mechatronics Engineer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   GLOBAL THEME & RESET
+===================================================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+html{
+    scroll-behavior:smooth;
+}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050814;
+    color:#e6e6e6;
+    overflow-x:hidden;
+}
+:root{
+    --neon:#00e5ff;
+    --bg-card:rgba(18,23,42,0.85);
+    --muted:#a8b0c3;
+}
+
+/* =====================================================
+   PARTICLE CANVAS
+===================================================== */
+#particles{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    backdrop-filter:blur(10px);
+    background:rgba(5,8,20,0.7);
+    z-index:1000;
+}
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 10%;
+}
+.logo{
+    font-size:22px;
+    font-weight:700;
+    color:var(--neon);
+}
+nav ul{
+    list-style:none;
+    display:flex;
+}
+nav ul li{
+    margin-left:25px;
+}
+nav ul li a{
+    text-decoration:none;
+    color:#e6e6e6;
+    transition:0.3s;
+}
+nav ul li a:hover{
+    color:var(--neon);
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+section{
+    padding:90px 10%;
+}
+h1,h2,h3{
+    color:white;
+}
+h2{
+    font-size:38px;
+    margin-bottom:20px;
+}
+p{
+    color:var(--muted);
+    line-height:1.8;
+    font-size:16px;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+.hero h1{
+    font-size:56px;
+    margin-bottom:15px;
+}
+.hero span{
+    color:var(--neon);
+}
+.hero p{
+    max-width:700px;
+    font-size:18px;
+}
+.hero .tagline{
+    margin-top:25px;
+    font-weight:500;
+    color:#cfd7ff;
+}
+
+/* =====================================================
+   GLASS CARD
+===================================================== */
+.card{
+    background:var(--bg-card);
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 0 30px rgba(0,229,255,0.08);
+}
+
+/* =====================================================
+   ABOUT
+===================================================== */
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+/* =====================================================
+   SKILLS
+===================================================== */
+.skill-block{
+    margin-bottom:30px;
+}
+.skill-title{
+    display:flex;
+    justify-content:space-between;
+    font-weight:600;
+}
+.bar{
+    height:8px;
+    background:#1c2340;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:8px;
+}
+.bar-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--neon),#6ef3ff);
+    transition:1.8s;
+}
+
+/* =====================================================
+   PROJECTS
+===================================================== */
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+.project{
+    transition:0.4s;
+}
+.project:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 35px rgba(0,229,255,0.25);
+}
+
+/* =====================================================
+   EDUCATION
+===================================================== */
+.edu{
+    border-left:3px solid var(--neon);
+    padding-left:25px;
+}
+
+/* =====================================================
+   CONTACT
+===================================================== */
+.contact{
+    text-align:center;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:900px){
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+    .hero h1{
+        font-size:42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+<nav>
+<div class="logo">Viswa.dev</div>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h1>Hi, I'm <span>Viswa P</span></h1>
+<p>
+Mechatronics Engineering student with a strong foundation in embedded systems,
+electronics, and electromechanical design. I focus on building practical,
+measurement-driven systems where hardware and software meet.
+</p>
+<p class="tagline">
+ESP32 • Sensors • Motor Control • Instrumentation • System Thinking
+</p>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Me</h2>
+<div class="about-grid">
+<div class="card">
+<p>
+I am currently pursuing <b>Mechatronics Engineering</b> at
+<b>Kumaraguru College of Technology</b>. My interests lie at the intersection of
+electronics, embedded programming, and mechanical systems.
+</p>
+<p>
+Rather than limiting myself to simulations or theory alone, I actively build
+working prototypes involving sensors, motors, control logic, and real-world
+constraints such as power efficiency, accuracy, and reliability.
+</p>
+<p>
+My approach to engineering emphasizes understanding how individual subsystems
+interact — electrical, mechanical, and computational — to form a complete,
+functional product.
+</p>
+</div>
+
+<div class="card">
+<p>
+I have hands-on experience with ESP32-based systems, real-time sensor data
+processing, motor speed measurement, ESC integration, and power calculations.
+</p>
+<p>
+Through projects such as RPM measurement using IR sensors, electric scooter
+power system design, and textile thread strength testing mechanisms, I have
+developed a strong problem-solving mindset grounded in physical reality.
+</p>
+<p>
+I continuously refine my understanding of instrumentation, signal behavior,
+and embedded logic to design systems that are not just functional, but robust.
+</p>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Technical Skills</h2>
+
+<div class="card">
+<div class="skill-block">
+<div class="skill-title"><span>ESP32 & Embedded Systems</span><span>90%</span></div>
+<div class="bar"><div class="bar-fill" data-fill="90%"></div></div>
+<p>GPIO control, timers, interrupts, PWM, sensor interfacing, real-time data handling.</p>
+</div>
+
+<div class="skill-block">
+<div class="skill-title"><span>C / Embedded C</span><span>85%</span></div>
+<div class="bar"><div class="bar-fill" data-fill="85%"></div></div>
+<p>Structured programming, hardware-level logic, timing-critical applications.</p>
+</div>
+
+<div class="skill-block">
+<div class="skill-title"><span>Sensors & Instrumentation</span><span>80%</span></div>
+<div class="bar"><div class="bar-fill" data-fill="80%"></div></div>
+<p>IR sensors, ultrasonic sensors, speed measurement, signal interpretation.</p>
+</div>
+
+<div class="skill-block">
+<div class="skill-title"><span>Motor Control & Power Systems</span><span>75%</span></div>
+<div class="bar"><div class="bar-fill" data-fill="75%"></div></div>
+<p>ESCs, hub motors, BMS concepts, runtime and load-based calculations.</p>
+</div>
+
+<div class="skill-block">
+<div class="skill-title"><span>Web Technologies</span><span>70%</span></div>
+<div class="bar"><div class="bar-fill" data-fill="70%"></div></div>
+<p>HTML, CSS, JavaScript for technical documentation and portfolios.</p>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Key Projects</h2>
+<div class="project-grid">
+<div class="card project">
+<h3>ESP32-Based RPM Measurement System</h3>
+<p>
+Designed a system to measure motor RPM using an IR sensor and ESP32 by counting
+interrupt pulses and converting them into rotational speed in real time.
+</p>
+</div>
+
+<div class="card project">
+<h3>Electric Scooter Power System Design</h3>
+<p>
+Analyzed battery capacity, ESC selection, BMS requirements, and load variation
+to estimate runtime and efficiency for a dual hub motor setup.
+</p>
+</div>
+
+<div class="card project">
+<h3>Textile Thread Strength Testing Mechanism</h3>
+<p>
+Developed a motor-driven setup where controlled abrasion and speed measurement
+determine thread breaking characteristics and quality metrics.
+</p>
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<h2>Education</h2>
+<div class="card edu">
+<h3>B.E. Mechatronics Engineering</h3>
+<p>Kumaraguru College of Technology</p>
+<p>Focus Areas: Embedded Systems, Instrumentation, Electromechanical Design</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+<h2>Contact</h2>
+<p>Email: <b>viswa1.23mc@kct.ac.in</b></p>
+<p>Location: India</p>
+</section>
+
+<footer style="text-align:center;padding:20px;color:#8f9bb3;">
+© 2026 Viswa P — Designed & Engineered with Precision
+</footer>
+
+<script>
+/* =====================================================
+   PARTICLE BACKGROUND
+===================================================== */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+for(let i=0;i<120;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        vx:(Math.random()-0.5)*0.6,
+        vy:(Math.random()-0.5)*0.6,
+        r:Math.random()*2+1
+    });
+}
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+        p.x+=p.vx;
+        p.y+=p.vy;
+        if(p.x<0||p.x>canvas.width) p.vx*=-1;
+        if(p.y<0||p.y>canvas.height) p.vy*=-1;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="rgba(0,229,255,0.7)";
+        ctx.fill();
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* =====================================================
+   SKILL BAR ANIMATION
+===================================================== */
+const bars=document.querySelectorAll('.bar-fill');
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.style.width=e.target.dataset.fill;
+}
+});
+},{threshold:0.5});
+bars.forEach(b=>observer.observe(b));
+</script>
+
+</body>
+</html>
